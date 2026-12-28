@@ -1,0 +1,97 @@
+{
+  "manifest_version": 3,
+  "name": "Link Açıcı",
+  "version": "1.2.0",
+  "description": "Kısaltma linklerindeki reklam sayfalarını geçer: bekler, düğmeye basar, hedef sayfayı açar.",
+  "content_scripts": [
+    {
+      "matches": [
+        "*://ouo.io/*",
+        "*://*.ouo.io/*",
+        "*://ouo.press/*",
+        "*://*.ouo.press/*"
+      ],
+      "js": [
+        "iki-adim.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.aylink.co/*",
+        "*://*.ay.live/*",
+        "*://*.bildirim.link/*",
+        "*://*.bildirim.vip/*",
+        "*://*.bildirim.online/*",
+        "*://*.tr.link/*",
+        "*://*.cpmlink.pro/*",
+        "*://*.gitlink.pro/*",
+        "*://*.shrinkme.io/*",
+        "*://*.shrinkme.click/*",
+        "*://*.shrinkme.us/*",
+        "*://*.shrinkme.site/*",
+        "*://*.shrinkme.cc/*",
+        "*://*.shrinkme.vip/*",
+        "*://*.shrinkme.dev/*",
+        "*://*.shrinkme.ink/*",
+        "*://*.shrinke.me/*",
+        "*://*.uii.io/*",
+        "*://*.link.tl/*",
+        "*://*.fc.lc/*",
+        "*://*.fc-lc.xyz/*",
+        "*://*.clk.sh/*",
+        "*://*.clk.wiki/*",
+        "*://*.clk.kim/*",
+        "*://*.shrinkearn.com/*",
+        "*://*.oke.io/*",
+        "*://*.gplinks.co/*",
+        "*://*.gplinks.com/*",
+        "*://*.fir3.net/*",
+        "*://*.icutlink.com/*",
+        "*://*.vplink.in/*",
+        "*://*.tii.la/*",
+        "*://*.oei.la/*",
+        "*://*.iir.la/*",
+        "*://*.tvi.la/*",
+        "*://*.oii.la/*",
+        "*://*.tpi.li/*",
+        "*://*.lnbz.la/*",
+        "*://*.cuty.io/*",
+        "*://*.cutty.com/*",
+        "*://*.cuttty.com/*",
+        "*://*.cutyion.com/*",
+        "*://*.cutynow.com/*",
+        "*://*.cuttlinks.com/*",
+        "*://*.cety.app/*",
+        "*://*.exe.io/*",
+        "*://*.exeo.app/*",
+        "*://*.exego.app/*",
+        "*://*.exeygo.com/*",
+        "*://*.exe-links.com/*",
+        "*://*.exe-urls.com/*",
+        "*://*.exnion.com/*",
+        "*://*.falpus.com/*",
+        "*://*.adfoc.us/*",
+        "*://*.cpmlink.net/*",
+        "*://*.1ink.cc/*"
+      ],
+      "js": [
+        "kisa.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.aylink.co/*",
+        "*://*.ay.live/*",
+        "*://*.tr.link/*",
+        "*://*.cpmlink.pro/*",
+        "*://*.gitlink.pro/*"
+      ],
+      "js": [
+        "arkaplan.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

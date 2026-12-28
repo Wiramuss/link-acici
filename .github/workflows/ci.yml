@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Validate manifest
+        run: |
+          node -e "
+          const fs=require('fs');
+          const m=JSON.parse(fs.readFileSync('extension/manifest.json','utf8'));
+          if(m.manifest_version!==3||!/^\d+\.\d+\.\d+$/.test(m.version)) throw new Error('bad manifest');
+          if(m.permissions||m.host_permissions) throw new Error('README promises an empty permission list');
+          for(const f of m.content_scripts.flatMap(c=>c.js)) if(!fs.existsSync('extension/'+f)) throw new Error('missing '+f);
+          console.log('ok', m.version);"
+      - name: Syntax check scripts
+        run: for f in extension/*.js scripts/*.js tests/*.js; do node --check "$f"; done
+      - name: Browser smoke test
+        run: node tests/smoke.js
+      - name: Build zip
+        run: node scripts/package.js
